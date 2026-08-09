@@ -1,5 +1,5 @@
 import test, { expect } from "@playwright/test";
-import { LoginPage, LoginPage } from "../pages/LoginPage";
+import { LoginPage} from "../pages/LoginPage";
 import { RegisterPage} from "../pages/Register";
 
 test('Navigation from Login to Register page',async({page})=>{
