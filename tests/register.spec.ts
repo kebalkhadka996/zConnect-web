@@ -22,6 +22,22 @@ test('Register a new user', async ({ page }) => {
     const month = process.env.REGISTER_DOB_MONTH || 'September';
     const year = process.env.REGISTER_DOB_YEAR || '1994';
 
+
+    console.log("DEBUG ENV VALUES:", {
+    groupCode,
+    username,
+    password,
+    firstName,
+    lastName,
+    zipCode,
+    email,
+    phone,
+    countryCode,
+    day,
+    month,
+    year
+  });
+
     // Validate environment variables
     if (!groupCode || !username || !password ||
         !firstName || !lastName || !zipCode || !email || !phone ||!countryCode || !day || !month || !year) {
@@ -68,10 +84,12 @@ test('Register a new user', async ({ page }) => {
     await expect(registerPage.firstNameInput).toHaveValue(firstName);
     await expect(registerPage.lastNameInput).toHaveValue(lastName);
     await expect(registerPage.emailInput).toHaveValue(email);
-    await expect(registerPage.phoneNumberInput).toHaveValue(phone);
 
+    //  Phone number — normalize before comparing due to UI auto-formatting
+    const actualPhone = await registerPage.phoneNumberInput.inputValue()
+    expect(actualPhone.replace(/\D/g, '')).toBe(phone.replace(/\D/g, ''));
+   
     // Step 10: Submit registration
-    // Add after implementing DOB and country code selection.
-    // await registerPage.submitRegistration();
+    await registerPage.submitRegistration();
 
 });
